@@ -432,6 +432,21 @@ public class SqlServerJdbcOrderDAO implements OrderDAO {
     }
 
     @Override
+    public void updateStatusById(int orderId, String status, Instant updatedAt) throws SQLException {
+        String sql = "UPDATE " + TABLE + " SET status = ?, updated_at = ? WHERE id = ?";
+
+        try (PreparedStatement statement = dbManager.getConnection().prepareStatement(sql)) {
+            Instant effectiveUpdatedAt = updatedAt != null ? updatedAt : AppTimeUtil.now();
+            statement.setString(1, status);
+            statement.setTimestamp(2, Timestamp.from(effectiveUpdatedAt));
+            statement.setInt(3, orderId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new SQLException(String.format("Failed to update status for %s by id %d", TABLE, orderId), e);
+        }
+    }
+
+    @Override
     public int deleteByIds(List<Integer> orderIds) throws SQLException {
         if (orderIds == null || orderIds.isEmpty()) {
             return 0;

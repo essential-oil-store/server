@@ -41,5 +41,6 @@ public interface OrderDAO {
     public BigDecimal sumTotalByDateRange(Instant startDate, Instant endDate) throws SQLException;
     public Order create(Order order) throws SQLException;
     public Order update(Order order) throws SQLException;
+    public void updateStatusById(int orderId, String status, Instant updatedAt) throws SQLException;
     public int deleteByIds(List<Integer> orderIds) throws SQLException;
 }

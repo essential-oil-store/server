@@ -98,8 +98,10 @@ public class AdminUserListCommand {
         if (role == null) {
             return;
         }
-        if (!User.ROLE_USER.equals(role) && !User.ROLE_ADMIN.equals(role)) {
-            throw new ValidationException("Invalid role. Must be user or admin");
+        if (!User.ROLE_USER.equals(role)
+            && !User.ROLE_ADMIN.equals(role)
+            && !User.ROLE_DELIVERY.equals(role)) {
+            throw new ValidationException("Invalid role. Must be user, admin, or delivery");
         }
     }
 
