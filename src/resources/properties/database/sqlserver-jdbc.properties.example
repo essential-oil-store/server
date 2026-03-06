@@ -1,0 +1,15 @@
+# SQL Server JDBC Configuration
+# Copy this file to sqlserver-jdbc.properties and update with your actual values
+
+# JDBC Driver class name
+db.driver=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# Database connection URL
+# Format: jdbc:sqlserver://[serverName[\instanceName][:portNumber]][;property=value[;property=value]]
+db.url=jdbc:sqlserver://localhost:1433;databaseName=your_database_name;encrypt=false;trustServerCertificate=true;
+
+# Database username
+db.username=your_username
+
+# Database password
+db.password=your_password

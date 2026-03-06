@@ -1,0 +1,13 @@
+package gateway.rest.dto.admin.user.list;
+
+public class AdminUserListRequestDTO {
+    public String role;
+    public String status;
+    public String createdFrom;
+    public String createdTo;
+    public String keyword;
+    public String orderBy;
+    public String sortDirection;
+    public Integer page;
+    public Integer limit;
+}

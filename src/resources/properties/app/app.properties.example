@@ -1,0 +1,3 @@
+# Application Configuration
+app.url=http://localhost:8080/EssentialOilStore
+app.timezone=America/New_York

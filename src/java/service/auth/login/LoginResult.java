@@ -1,0 +1,19 @@
+package service.auth.login;
+
+public class LoginResult {
+    private String accessToken;
+    private String refreshToken;
+
+    public LoginResult(String accessToken, String refreshToken) {
+        this.accessToken = accessToken;
+        this.refreshToken = refreshToken;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+}

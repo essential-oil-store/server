@@ -1,0 +1,18 @@
+# JWT Configuration
+# Copy this file to jwt.properties and update with your actual values
+
+# Access Token Secret Key (Base64 encoded, minimum 32 bytes)
+# Generate a secure random key: openssl rand -base64 32
+jwt.access.token.secret=your_access_token_secret_key_here_minimum_32_bytes
+
+# Refresh Token Secret Key (Base64 encoded, minimum 32 bytes)
+# Generate a secure random key: openssl rand -base64 32
+jwt.refresh.token.secret=your_refresh_token_secret_key_here_minimum_32_bytes
+
+# Access Token Expiration Time (in milliseconds)
+# Default: 86400000 (1 day = 24 * 60 * 60 * 1000)
+jwt.access.token.expiration=86400000
+
+# Refresh Token Expiration Time (in milliseconds)
+# Default: 2592000000 (30 days = 30 * 24 * 60 * 60 * 1000)
+jwt.refresh.token.expiration=2592000000
