@@ -79,6 +79,9 @@ http://localhost:8080/EssentialOilStore/api
 - [Admin Category APIs](./admin/categories/README.md) - `/api/admin/categories/*`
 - [Admin Website Setting APIs](./admin/website-settings/README.md) - `/api/admin/website-settings/*`
 
+### [Delivery APIs](./delivery/)
+- [Delivery Order APIs](./delivery/README.md) - `/api/delivery/orders/*`
+
 ### [Website Setting APIs](./website-setting/)
 - [List Settings](./website-setting/website-setting-list.md) - `GET /api/website-settings`
 - [Setting Detail](./website-setting/website-setting-detail.md) - `GET /api/website-settings/detail`
@@ -131,6 +134,7 @@ Authorization: Bearer {accessToken}
 - All Wishlist APIs (`/api/wishlist/*`)
 - All Order APIs (`/api/orders/*`)
 - All Admin APIs (`/api/admin/*`)
+- All Delivery APIs (`/api/delivery/*`)
 
 ## Notes
 
@@ -141,5 +145,5 @@ Authorization: Bearer {accessToken}
 5. Search is case-insensitive and searches in both name and description fields
 6. Product status values: `active`, `inactive`, `out_of_stock`
 7. Category status values: `active`, `inactive`
-8. User role values: `user`, `admin`
+8. User role values: `user`, `admin`, `delivery`
 9. User status values: `active`, `inactive`

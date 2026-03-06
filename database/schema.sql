@@ -9,6 +9,7 @@ Rules implemented:
 
 -- Drop tables in dependency order
 IF OBJECT_ID('dbo.order_items', 'U') IS NOT NULL DROP TABLE dbo.order_items;
+IF OBJECT_ID('dbo.order_deliveries', 'U') IS NOT NULL DROP TABLE dbo.order_deliveries;
 IF OBJECT_ID('dbo.orders', 'U') IS NOT NULL DROP TABLE dbo.orders;
 IF OBJECT_ID('dbo.wishlist_items', 'U') IS NOT NULL DROP TABLE dbo.wishlist_items;
 IF OBJECT_ID('dbo.cart_items', 'U') IS NOT NULL DROP TABLE dbo.cart_items;
@@ -126,6 +127,21 @@ CREATE TABLE dbo.order_items (
     CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES dbo.products(id)
 );
 
+-- Delivery assignments history (M-M order and delivery users)
+CREATE TABLE dbo.order_deliveries (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    order_id INT NOT NULL,
+    delivery_user_id INT NOT NULL,
+    status NVARCHAR(50) NOT NULL,
+    note NVARCHAR(1000) NULL,
+    assigned_at DATETIME2 NOT NULL DEFAULT GETDATE(),
+    released_at DATETIME2 NULL,
+    created_at DATETIME2 NOT NULL DEFAULT GETDATE(),
+    updated_at DATETIME2 NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT fk_order_deliveries_order FOREIGN KEY (order_id) REFERENCES dbo.orders(id) ON DELETE CASCADE,
+    CONSTRAINT fk_order_deliveries_delivery_user FOREIGN KEY (delivery_user_id) REFERENCES dbo.users(id)
+);
+
 -- Indexes
 CREATE INDEX idx_users_email ON dbo.users(email);
 CREATE INDEX idx_categories_parent_id ON dbo.categories(parent_id);
@@ -140,6 +156,11 @@ CREATE INDEX idx_orders_user_id ON dbo.orders(user_id);
 CREATE INDEX idx_orders_status ON dbo.orders(status);
 CREATE INDEX idx_order_items_order_id ON dbo.order_items(order_id);
 CREATE INDEX idx_order_items_product_id ON dbo.order_items(product_id);
+CREATE INDEX idx_order_deliveries_order_id ON dbo.order_deliveries(order_id);
+CREATE INDEX idx_order_deliveries_delivery_user_id ON dbo.order_deliveries(delivery_user_id);
+CREATE UNIQUE INDEX ux_order_deliveries_active_order
+ON dbo.order_deliveries(order_id)
+WHERE status = 'shipping' AND released_at IS NULL;
 
 -- Trigger: categories only allow parent + child (no grandchild)
 EXEC(N'
@@ -205,6 +226,7 @@ DECLARE @default_avatar NVARCHAR(500) = N'/assets/avatars/default-avatar.png';
 
 INSERT INTO dbo.users (email, hash_password, full_name, avatar, role, status) VALUES
 ('admin@essentialoils.vn', '5s8k7Xc/+Jn/TYP+x8GtRA==:/5r6KdURUvFo0c6uego65ifezZynv3td4+JffyXefKo=', 'System Admin', @default_avatar, 'admin', 'active'),
+('deliver@essentialoils.vn', '5s8k7Xc/+Jn/TYP+x8GtRA==:/5r6KdURUvFo0c6uego65ifezZynv3td4+JffyXefKo=', 'Default Delivery', @default_avatar, 'delivery', 'active'),
 ('nguyen.an@example.com', '5s8k7Xc/+Jn/TYP+x8GtRA==:/5r6KdURUvFo0c6uego65ifezZynv3td4+JffyXefKo=', 'Nguyen Van An', @default_avatar, 'user', 'active'),
 ('tran.linh@example.com', '5s8k7Xc/+Jn/TYP+x8GtRA==:/5r6KdURUvFo0c6uego65ifezZynv3td4+JffyXefKo=', 'Tran My Linh', @default_avatar, 'user', 'active'),
 ('pham.hoang@example.com', '5s8k7Xc/+Jn/TYP+x8GtRA==:/5r6KdURUvFo0c6uego65ifezZynv3td4+JffyXefKo=', 'Pham Duc Hoang', @default_avatar, 'user', 'active'),

@@ -40,8 +40,10 @@ public class AdminCreateUserCommand {
         this.avatar = (avatar == null) ? "" : avatar.trim();
 
         String normalizedRole = (role == null || role.trim().isEmpty()) ? User.ROLE_USER : role.trim().toLowerCase();
-        if (!User.ROLE_USER.equals(normalizedRole) && !User.ROLE_ADMIN.equals(normalizedRole)) {
-            throw new ValidationException("Invalid role. Must be user or admin");
+        if (!User.ROLE_USER.equals(normalizedRole)
+            && !User.ROLE_ADMIN.equals(normalizedRole)
+            && !User.ROLE_DELIVERY.equals(normalizedRole)) {
+            throw new ValidationException("Invalid role. Must be user, admin, or delivery");
         }
         this.role = normalizedRole;
 

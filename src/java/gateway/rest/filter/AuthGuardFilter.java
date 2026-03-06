@@ -39,6 +39,7 @@ public class AuthGuardFilter implements Filter {
         "/api/orders/update-status"
     };
     private static final String ADMIN_PATH_PREFIX = "/api/admin/";
+    private static final String DELIVERY_PATH_PREFIX = "/api/delivery/";
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -89,6 +90,9 @@ public class AuthGuardFilter implements Filter {
      */
     private boolean isProtectedPath(String path) {
         if (path != null && path.startsWith(ADMIN_PATH_PREFIX)) {
+            return true;
+        }
+        if (path != null && path.startsWith(DELIVERY_PATH_PREFIX)) {
             return true;
         }
 
